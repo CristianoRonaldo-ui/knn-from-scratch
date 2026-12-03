@@ -1,5 +1,8 @@
 """K-fold cross-validation for choosing the best k in k-NN."""
 
+from knn import KNNClassifier
+from metrics import accuracy
+
 
 def k_fold_indices(
     n_samples: int, n_folds: int = 5
@@ -24,3 +27,29 @@ def k_fold_indices(
         folds.append((train_indices, val_indices))
 
     return folds
+
+
+def cross_validate(
+    features: list[list[float]],
+    labels: list[str],
+    k: int,
+    n_folds: int = 5,
+) -> float:
+    """Return the mean validation accuracy of k-NN across n_folds folds."""
+    if len(features) != len(labels):
+        raise ValueError("Features and labels must have the same length.")
+
+    scores = []
+    for train_indices, val_indices in k_fold_indices(len(features), n_folds):
+        X_train = [features[i] for i in train_indices]
+        y_train = [labels[i] for i in train_indices]
+        X_val = [features[i] for i in val_indices]
+        y_val = [labels[i] for i in val_indices]
+
+        model = KNNClassifier(k=k)
+        model.fit(X_train, y_train)
+        predictions = model.predict(X_val)
+
+        scores.append(accuracy(y_val, predictions))
+
+    return sum(scores) / len(scores)
