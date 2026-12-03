@@ -53,3 +53,30 @@ def cross_validate(
         scores.append(accuracy(y_val, predictions))
 
     return sum(scores) / len(scores)
+
+
+def find_best_k(
+    features: list[list[float]],
+    labels: list[str],
+    candidate_ks: list[int],
+    n_folds: int = 5,
+) -> tuple[int, dict[int, float]]:
+    """Try each candidate k with cross-validation and return (best_k, scores).
+
+    On a tie, the larger k wins because it gives a smoother, less noisy model.
+    """
+    if not candidate_ks:
+        raise ValueError("candidate_ks must not be empty.")
+
+    scores = {}
+    best_k = candidate_ks[0]
+    best_score = -1.0
+
+    for k in sorted(candidate_ks):
+        score = cross_validate(features, labels, k, n_folds)
+        scores[k] = score
+        if score >= best_score:
+            best_k = k
+            best_score = score
+
+    return best_k, scores
