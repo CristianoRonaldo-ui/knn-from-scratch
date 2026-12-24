@@ -43,3 +43,11 @@ def test_split_same_seed_gives_same_result():
 def test_split_invalid_ratio_raises():
     with pytest.raises(ValueError):
         train_test_split(FEATURES, LABELS, test_ratio=1.5)
+
+
+@pytest.mark.parametrize("content", ["", "f1,f2,label\n"])
+def test_load_dataset_without_data_raises(tmp_path, content):
+    csv_file = tmp_path / "empty.csv"
+    csv_file.write_text(content)
+    with pytest.raises(ValueError):
+        load_dataset(str(csv_file))

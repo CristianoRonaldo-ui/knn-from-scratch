@@ -1,6 +1,8 @@
 """Command-line interface for training and evaluating the k-NN classifier."""
 
 import argparse
+import sys
+
 from cross_validation import find_best_k
 from data_loader import load_dataset, train_test_split
 from knn import KNNClassifier
@@ -60,10 +62,10 @@ def main() -> None:
         score = accuracy(y_test, predictions)
     except FileNotFoundError:
         print(f"Error: file not found: {args.data}")
-        return
+        sys.exit(1)
     except ValueError as error:
         print(f"Error: {error}")
-        return
+        sys.exit(1)
 
     correct = sum(1 for true, pred in zip(y_test, predictions) if true == pred)
 

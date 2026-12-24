@@ -15,7 +15,8 @@ def load_dataset(file_path: str) -> tuple[list[list[float]], list[str]]:
 
     with open(file_path, newline="") as file:
         reader = csv.reader(file)
-        next(reader)  # skip the header row
+        if next(reader, None) is None:  # skip the header row
+            raise ValueError("Dataset is empty.")
 
         for row in reader:
             if not row:
@@ -23,6 +24,8 @@ def load_dataset(file_path: str) -> tuple[list[list[float]], list[str]]:
             features.append([float(value) for value in row[:-1]])
             labels.append(row[-1])
 
+    if not features:
+        raise ValueError("Dataset has no data rows.")
     return features, labels
 
 

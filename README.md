@@ -11,7 +11,7 @@ A k-Nearest Neighbors classifier implemented from scratch in pure Python, traine
 - Accuracy metric
 - Command-line interface to try different values of `k`
 - **5-fold cross-validation (`--tune`) to choose `k` using only the training set**, with a documented tie-breaking rule
-- 29 pytest tests, including edge cases (ties, invalid `k`, predicting before fitting, rare classes in cross-validation)
+- 32 pytest tests, including edge cases (ties, invalid `k`, predicting before fitting, rare classes in cross-validation)
 - Core code uses only the Python standard library
 
 ## Project Structure
@@ -28,6 +28,7 @@ knn-from-scratch/
 │   ├── cross_validation.py # k_fold_indices, cross_validate, find_best_k
 │   └── cli.py              # command-line entry point
 ├── tests/
+│   ├── test_cli.py
 │   ├── test_cross_validation.py
 │   ├── test_distance.py
 │   ├── test_data_loader.py
@@ -142,7 +143,7 @@ pip install -r requirements.txt
 pytest -v
 ```
 
-All 29 tests pass. Tests use small hand-made datasets where the correct answer can be checked by hand, plus `tmp_path` for file-reading tests.
+All 32 tests pass. Tests use small hand-made datasets where the correct answer can be checked by hand, plus `tmp_path` for file-reading tests.
 
 ## What I Learned
 
